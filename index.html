@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eden Lok Ying Kiat — ePortfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #6b7c5e;
+    --sage-light: #a8b89a;
+    --sage-pale: #e8ede4;
+    --cream: #f7f4ef;
+    --warm-white: #fdfcfa;
+    --charcoal: #2a2a2a;
+    --mid: #5a5a5a;
+    --light: #9a9a9a;
+    --gold: #c9a84c;
+    --gold-pale: #f5ecd4;
+    --rust: #b85c38;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(253,252,250,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(107,124,94,0.15);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 300; letter-spacing: 0.08em;
+    color: var(--sage); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--mid);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sage); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 22px; height: 1.5px; background: var(--charcoal); transition: 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 64px;
+    background: var(--cream);
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 20% 80%, rgba(107,124,94,0.07) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 20%, rgba(201,168,76,0.06) 0%, transparent 50%);
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 6rem;
+    position: relative; z-index: 1;
+  }
+  .hero-tag {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--sage);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-tag::before { content: ''; width: 32px; height: 1px; background: var(--sage); }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--charcoal); margin-bottom: 0.5rem;
+  }
+  .hero-name em { font-style: italic; color: var(--sage); }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem; font-weight: 300; font-style: italic;
+    color: var(--mid); margin-bottom: 2.5rem; line-height: 1.5;
+  }
+  .hero-motto {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic;
+    color: var(--sage); border-left: 2px solid var(--gold);
+    padding-left: 1.25rem; margin-bottom: 3rem;
+    line-height: 1.6;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--sage); color: white;
+    padding: 0.85rem 2rem; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #556348; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--sage);
+    padding: 0.85rem 2rem;
+    border: 1.5px solid var(--sage); cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    transition: all 0.2s; display: inline-block;
+  }
+  .btn-outline:hover { background: var(--sage); color: white; }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: var(--sage-pale);
+  }
+  .hero-visual {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    padding: 4rem;
+    gap: 1.5rem;
+  }
+  .hero-stat-card {
+    background: white; width: 100%; max-width: 320px;
+    padding: 1.5rem 2rem;
+    border-left: 3px solid var(--sage);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    animation: slideIn 0.6s ease both;
+  }
+  .hero-stat-card:nth-child(2) { animation-delay: 0.1s; transform: translateX(20px); }
+  .hero-stat-card:nth-child(3) { animation-delay: 0.2s; }
+  .hero-stat-card:nth-child(4) { animation-delay: 0.3s; transform: translateX(20px); }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+  .stat-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--light); margin-bottom: 0.35rem; }
+  .stat-value { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; color: var(--charcoal); }
+  .stat-sub { font-size: 0.78rem; color: var(--mid); margin-top: 0.2rem; }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 0; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+  .section-header { margin-bottom: 4rem; }
+  .section-eyebrow {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--sage);
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .section-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--sage); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 300; line-height: 1.15;
+    color: var(--charcoal);
+  }
+  .section-title em { font-style: italic; color: var(--sage); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--warm-white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 300; line-height: 1.85;
+    color: var(--mid); margin-bottom: 1.5rem;
+  }
+  .about-text p:first-child { font-size: 1.3rem; color: var(--charcoal); }
+  .about-sidebar { display: flex; flex-direction: column; gap: 1.5rem; padding-top: 0.5rem; }
+  .info-row { display: flex; flex-direction: column; gap: 0.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid rgba(107,124,94,0.12); }
+  .info-row:last-child { border-bottom: none; }
+  .info-label { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--light); }
+  .info-value { font-size: 0.92rem; color: var(--charcoal); font-weight: 400; }
+  .info-value a { color: var(--sage); text-decoration: none; }
+  .awards-list { margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.4rem; }
+  .award-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.8rem; color: var(--charcoal);
+  }
+  .award-badge::before { content: '◆'; color: var(--gold); font-size: 0.6rem; }
+
+  /* ── COMPONENT 1: SYNTHESIS ── */
+  #synthesis { background: var(--cream); }
+  .synthesis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+  .synth-card {
+    background: white; padding: 2.5rem 2rem;
+    border-top: 3px solid var(--sage);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .synth-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+  .synth-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300; color: var(--sage-light);
+    line-height: 1; margin-bottom: 1rem;
+  }
+  .synth-title { font-weight: 500; font-size: 0.95rem; margin-bottom: 1rem; color: var(--charcoal); }
+  .synth-body { font-size: 0.88rem; line-height: 1.75; color: var(--mid); }
+  .read-more { color: var(--sage); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; cursor: pointer; margin-top: 1rem; display: inline-block; border-bottom: 1px solid var(--sage-light); padding-bottom: 1px; }
+  
+  /* Expanded content panels */
+  .expand-panel { display: none; background: var(--sage-pale); padding: 2rem; margin-top: 1.5rem; border-left: 2px solid var(--sage); }
+  .expand-panel.open { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  .expand-panel p { font-size: 0.88rem; line-height: 1.8; color: var(--mid); margin-bottom: 1rem; }
+  .expand-panel p:last-child { margin-bottom: 0; }
+
+  /* ── LEP INTERACTIVE EXPLORER ── */
+  #lep { background: var(--charcoal); color: white; }
+  #lep .section-eyebrow { color: var(--sage-light); }
+  #lep .section-eyebrow::before { background: var(--sage-light); }
+  #lep .section-title { color: white; }
+  #lep .section-title em { color: var(--sage-light); }
+  .lep-intro { font-size: 1rem; color: rgba(255,255,255,0.6); line-height: 1.7; max-width: 600px; margin-bottom: 3rem; }
+  .lep-tabs { display: flex; gap: 0; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .lep-tab {
+    padding: 0.85rem 1.75rem; font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; border: none; background: transparent; color: rgba(255,255,255,0.4);
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .lep-tab.active { color: var(--sage-light); border-bottom-color: var(--sage-light); }
+  .lep-tab:hover { color: rgba(255,255,255,0.7); }
+  .lep-content { display: none; }
+  .lep-content.active { display: block; animation: fadeIn 0.3s ease; }
+  .lep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .lep-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+  .lep-card:hover { background: rgba(107,124,94,0.15); }
+  .lep-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.25rem; }
+  .lep-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--sage-light); line-height: 1; }
+  .lep-meta { text-align: right; }
+  .lep-date { font-size: 0.72rem; color: rgba(255,255,255,0.35); letter-spacing: 0.1em; }
+  .lep-age { font-size: 0.78rem; color: var(--gold); font-weight: 500; margin-top: 0.25rem; }
+  .lep-title { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 400; color: white; margin-bottom: 0.5rem; }
+  .lep-nel { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage-light); margin-bottom: 1rem; }
+  .lep-desc { font-size: 0.85rem; line-height: 1.75; color: rgba(255,255,255,0.55); margin-bottom: 1.25rem; }
+  .lep-insight { background: rgba(201,168,76,0.1); border-left: 2px solid var(--gold); padding: 0.75rem 1rem; font-size: 0.82rem; color: rgba(255,255,255,0.65); font-style: italic; line-height: 1.65; }
+  .lep-context { background: rgba(255,255,255,0.04); padding: 1.25rem 1.5rem; margin-bottom: 2rem; border-left: 2px solid rgba(107,124,94,0.4); }
+  .lep-context p { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+  .lep-context strong { color: rgba(255,255,255,0.75); font-weight: 500; }
+
+  /* ── VSK SECTION ── */
+  #vsks { background: var(--warm-white); }
+  .vsk-accordion { margin-top: 2rem; }
+  .vsk-item { border-bottom: 1px solid rgba(107,124,94,0.15); }
+  .vsk-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 2rem 0; cursor: pointer;
+    transition: color 0.2s;
+  }
+  .vsk-header:hover .vsk-name { color: var(--sage); }
+  .vsk-left { display: flex; align-items: center; gap: 2rem; }
+  .vsk-icon { width: 48px; height: 48px; border-radius: 50%; background: var(--sage-pale); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
+  .vsk-name { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; font-weight: 300; color: var(--charcoal); }
+  .vsk-tagline { font-size: 0.82rem; color: var(--light); margin-top: 0.2rem; }
+  .vsk-toggle { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--sage-light); display: flex; align-items: center; justify-content: center; color: var(--sage); font-size: 1.25rem; transition: all 0.3s; flex-shrink: 0; }
+  .vsk-item.open .vsk-toggle { background: var(--sage); color: white; transform: rotate(45deg); }
+  .vsk-body { display: none; padding-bottom: 2.5rem; }
+  .vsk-item.open .vsk-body { display: block; animation: fadeIn 0.3s ease; }
+  .vsk-body p { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; line-height: 1.9; color: var(--mid); margin-bottom: 1.25rem; }
+  .evidence-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .evidence-tag { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.4rem 1rem; background: var(--sage-pale); color: var(--sage); font-weight: 500; }
+
+  /* ── TEACHING TIMELINE ── */
+  #teaching { background: var(--cream); }
+  .timeline { position: relative; padding-left: 3rem; margin-top: 3rem; }
+  .timeline::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--sage), var(--sage-light), transparent); }
+  .timeline-item { position: relative; margin-bottom: 3rem; }
+  .timeline-dot { position: absolute; left: -3rem; top: 0.35rem; width: 20px; height: 20px; border-radius: 50%; background: white; border: 2px solid var(--sage); display: flex; align-items: center; justify-content: center; }
+  .timeline-dot::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--sage); }
+  .timeline-item:first-child .timeline-dot { background: var(--sage); }
+  .timeline-item:first-child .timeline-dot::after { background: white; }
+  .timeline-date { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--light); margin-bottom: 0.4rem; }
+  .timeline-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; color: var(--charcoal); margin-bottom: 0.35rem; }
+  .timeline-org { font-size: 0.85rem; color: var(--sage); font-weight: 500; margin-bottom: 0.75rem; }
+  .timeline-body { font-size: 0.88rem; line-height: 1.75; color: var(--mid); max-width: 680px; }
+  .timeline-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+  .t-tag { font-size: 0.68rem; padding: 0.3rem 0.75rem; background: var(--sage-pale); color: var(--sage); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ── CERTIFICATIONS ── */
+  #certs { background: var(--warm-white); }
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .cert-card { background: var(--cream); padding: 1.75rem; border: 1px solid transparent; transition: border-color 0.2s, transform 0.2s; }
+  .cert-card:hover { border-color: var(--sage-light); transform: translateY(-2px); }
+  .cert-icon { font-size: 1.75rem; margin-bottom: 1rem; }
+  .cert-name { font-weight: 500; font-size: 0.92rem; margin-bottom: 0.35rem; color: var(--charcoal); }
+  .cert-org { font-size: 0.8rem; color: var(--light); }
+
+  /* ── CONTACT / FOOTER ── */
+  #contact { background: var(--charcoal); color: white; padding: 5rem 0; text-align: center; }
+  #contact .section-eyebrow { color: var(--sage-light); justify-content: center; }
+  #contact .section-eyebrow::before { background: var(--sage-light); }
+  #contact .section-title { color: white; margin-bottom: 1.5rem; }
+  .contact-sub { font-size: 1rem; color: rgba(255,255,255,0.5); margin-bottom: 3rem; font-family: 'Cormorant Garamond', serif; font-style: italic; }
+  .contact-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    color: rgba(255,255,255,0.6); text-decoration: none;
+    font-size: 0.85rem; transition: color 0.2s;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    padding-bottom: 2px;
+  }
+  .contact-link:hover { color: var(--sage-light); border-bottom-color: var(--sage-light); }
+  .footer-bar { border-top: 1px solid rgba(255,255,255,0.06); margin-top: 4rem; padding-top: 2rem; font-size: 0.78rem; color: rgba(255,255,255,0.25); letter-spacing: 0.05em; }
+
+  /* ── INTERACTIVE QUIZ ── */
+  #quiz { background: var(--gold-pale); }
+  .quiz-container { max-width: 700px; margin: 0 auto; text-align: center; }
+  .quiz-card { background: white; padding: 3rem; box-shadow: 0 8px 40px rgba(0,0,0,0.08); }
+  .quiz-question { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 300; line-height: 1.5; margin-bottom: 2rem; color: var(--charcoal); }
+  .quiz-options { display: flex; flex-direction: column; gap: 0.75rem; text-align: left; margin-bottom: 2rem; }
+  .quiz-option {
+    padding: 1rem 1.5rem; border: 1.5px solid rgba(107,124,94,0.2);
+    cursor: pointer; font-size: 0.9rem; transition: all 0.2s;
+    background: white; font-family: 'DM Sans', sans-serif;
+    text-align: left; color: var(--charcoal);
+  }
+  .quiz-option:hover { border-color: var(--sage); background: var(--sage-pale); }
+  .quiz-option.correct { background: var(--sage-pale); border-color: var(--sage); color: var(--sage); }
+  .quiz-option.wrong { background: #fde8e4; border-color: var(--rust); color: var(--rust); }
+  .quiz-feedback { font-size: 0.9rem; line-height: 1.7; color: var(--mid); padding: 1.25rem; background: var(--sage-pale); border-left: 3px solid var(--sage); text-align: left; display: none; margin-bottom: 1.5rem; }
+  .quiz-feedback.show { display: block; animation: fadeIn 0.3s ease; }
+  .quiz-progress { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--light); margin-bottom: 2rem; }
+  .quiz-score { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--sage); }
+  .quiz-score-label { font-size: 0.85rem; color: var(--mid); margin-top: 0.5rem; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 5rem 2rem 4rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .synthesis-grid { grid-template-columns: 1fr; }
+    .lep-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 64px; left: 0; right: 0; background: var(--warm-white); padding: 2rem; border-bottom: 1px solid rgba(107,124,94,0.15); gap: 1.5rem; z-index: 99; }
+    .hamburger { display: flex; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">Eden Lok</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about" onclick="closeNav()">About</a></li>
+    <li><a href="#synthesis" onclick="closeNav()">Synthesis</a></li>
+    <li><a href="#vsks" onclick="closeNav()">VSKs</a></li>
+    <li><a href="#lep" onclick="closeNav()">LEPs</a></li>
+    <li><a href="#teaching" onclick="closeNav()">Experience</a></li>
+    <li><a href="#quiz" onclick="closeNav()">ECE Quiz</a></li>
+    <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-left">
+    <div class="hero-tag">SUSS ePortfolio · B.Ed (ECE) · 2023–2027</div>
+    <h1 class="hero-name">Eden Lok<br><em>Ying Kiat</em></h1>
+    <p class="hero-subtitle">Early Childhood Educator & Practitioner-Scholar</p>
+    <blockquote class="hero-motto">"For all to hone their childlike awe and wonder"</blockquote>
+    <div class="hero-cta">
+      <a href="#about" class="btn-primary">Explore Portfolio</a>
+      <a href="mailto:edenlokyingkiat@gmail.com" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-stat-card">
+        <div class="stat-label">Programme</div>
+        <div class="stat-value">Bachelor of Early Childhood Education</div>
+        <div class="stat-sub">Singapore University of Social Sciences</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-label">Teaching Experience</div>
+        <div class="stat-value">7 Practicum Placements</div>
+        <div class="stat-sub">Healthy Start · Preschool By-The-Park</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-label">Highlights</div>
+        <div class="stat-value">ECDA Training Award</div>
+        <div class="stat-sub">Choo Siu Heng Scholarship · Director's List</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-label">Prior Qualification</div>
+        <div class="stat-value">Dip. Child Psychology & ECE</div>
+        <div class="stat-sub">Ngee Ann Polytechnic / NIEC · 2017–2020</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">About Me</div>
+      <h2 class="section-title">An educator shaped by<br><em>wonder and practice</em></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I began my journey with young children long before I understood the theories that would later give language to what I was already doing. As a Boys' Brigade Senior Volunteer at thirteen, I discovered that leading others — really leading them — required attending to who they were becoming, not just what they were doing.</p>
+        <p>My formal pathway into early childhood education started with my Diploma in Child Psychology and Early Education at Ngee Ann Polytechnic / NIEC (2017–2020). By the time I enrolled in the SUSS Bachelor of Early Childhood Education programme in July 2023, I arrived not as a blank slate, but as a practitioner with classroom hours already behind me, hungry to understand the theoretical architecture beneath my instincts.</p>
+        <p>At SUSS, the synthesis has been transformative. Every lecture on constructivism, every reading of Vygotsky or Malaguzzi, echoed something I had half-known from standing beside children at work. Now I find I can name what I see, and naming it allows me to do it better.</p>
+        <p>My practice is animated by a central conviction: that children are not vessels to fill, but fires to light — and that the educator's role is to tend those fires with knowledge, empathy, and creative fidelity.</p>
+      </div>
+      <div class="about-sidebar">
+        <div class="info-row">
+          <span class="info-label">Student ID</span>
+          <span class="info-value">Q2380449</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Programme</span>
+          <span class="info-value">B.Ed (Early Childhood Education), SUSS<br><span style="color:var(--light);font-size:0.82rem">July 2023 – July 2027</span></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Email</span>
+          <span class="info-value"><a href="mailto:edenlokyingkiat@gmail.com">edenlokyingkiat@gmail.com</a></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Website</span>
+          <span class="info-value"><a href="https://edenlokyingkiat.weebly.com" target="_blank">edenlokyingkiat.weebly.com</a></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Honours & Awards</span>
+          <div class="awards-list">
+            <span class="award-badge">ECDA Training Award</span>
+            <span class="award-badge">Choo Siu Heng Scholarship</span>
+            <span class="award-badge">Director's List, SUSS</span>
+            <span class="award-badge">Lim Siong Guan Challenge Trophy (BB 33J)</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Personal Motto</span>
+          <span class="info-value" style="font-style:italic;color:var(--sage)">"For all to hone their childlike awe and wonder"</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYNTHESIS -->
+<section id="synthesis">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Component 1</div>
+      <h2 class="section-title">Synthesis of Learning &<br><em>Theory–Practice Integration</em></h2>
+    </div>
+    <div class="synthesis-grid">
+      <div class="synth-card">
+        <div class="synth-num">2.1</div>
+        <div class="synth-title">Constructivist Pedagogy</div>
+        <p class="synth-body">Drawing on Piaget, Vygotsky, and the HighScope Plan-Do-Review cycle, I came to understand children as active constructors of knowledge. The five ingredients of active learning — materials, manipulation, choice, child language, and adult scaffolding — became a lens I applied in every lesson.</p>
+        <span class="read-more" onclick="toggleExpand('expand-21')">Read more ↓</span>
+        <div class="expand-panel" id="expand-21">
+          <p>A pivotal moment was my <em>George Flies South</em> storytelling lesson on 5 October 2023 at Healthy Start. Using a picture book as a provocation, I invited children to predict, dramatise, and extend the narrative — activating every one of HighScope's active learning ingredients simultaneously. ECE105 and ECE100 gave me the vocabulary; the classroom gave me the proof.</p>
+          <p>During my PBTP practicum (Sep–Nov 2024), I saw this deepen. A spontaneous discussion about the rain trees being felled near the school became the seed of a weeks-long emergent curriculum project — <em>Make Believe / Conserving Rain Trees</em> — in which my KG2 children were genuine co-constructors. Malaguzzi's notion of the outdoor environment as "third teacher" ceased to be a theory and became a daily practice.</p>
+        </div>
+      </div>
+      <div class="synth-card">
+        <div class="synth-num">2.2</div>
+        <div class="synth-title">The LEP as a Site of Theory Integration</div>
+        <p class="synth-body">The Learning Experience Plan is not merely an administrative document — it is a site where theoretical knowledge is made practical. My LEP 1→LEP 2 iteration cycle over nine days at Healthy Start (Feb–Mar 2024) was the clearest evidence of this synthesis in action.</p>
+        <span class="read-more" onclick="toggleExpand('expand-22')">Read more ↓</span>
+        <div class="expand-panel" id="expand-22">
+          <p>LEP 1 introduced Music & Movement focused on beat and rhythm for N2 children (26 Feb 2024). The activity met its objectives, but CT feedback pointed to a missed opportunity: the transition between activities was teacher-directed where it could have been child-initiated. In LEP 2 (7 Mar 2024), I designed the Letter O recognition and playdough activity using <em>From Head to Toe</em> as a vehicle — building in child choice and open-ended manipulation.</p>
+          <p>What I discovered in this nine-day cycle was that NEL alignment, DAP, and active learning principles are not a checklist to satisfy. They are a feedback loop — each iteration revealing how the theory reshapes the practice, and how the practice interrogates the theory.</p>
+        </div>
+      </div>
+      <div class="synth-card">
+        <div class="synth-num">2.3</div>
+        <div class="synth-title">Leadership Development</div>
+        <p class="synth-body">Thirteen years with the Boys' Brigade have been a parallel educational journey. As BB Captain of 33J (2023–present) and Chairperson of Character Quest (Mar–Sep 2024), I have synthesised programme design, mentorship, and values education.</p>
+        <span class="read-more" onclick="toggleExpand('expand-23')">Read more ↓</span>
+        <div class="expand-panel" id="expand-23">
+          <p>The 33J Company's achievement of the <strong>Lim Siong Guan Challenge Trophy</strong> as the Best Juniors Programme Company in Singapore affirmed that intentional, values-driven programme design yields outcomes. This mirrors what I have learned in the classroom: that purposeful pedagogy, grounded in theory, produces transformative learning.</p>
+          <p>My earlier experience as a BB Officer (2021–2023) required training forty Primary 6 boys for the Adventure Quest Competition — where they placed 1st, 3rd, and 8th out of a hundred competing teams. These responsibilities required applied understanding of motivation, group dynamics, and developmental appropriateness long before I encountered those concepts formally at SUSS.</p>
+        </div>
+      </div>
+      <div class="synth-card">
+        <div class="synth-num">2.4</div>
+        <div class="synth-title">On Professional Identity</div>
+        <p class="synth-body">I have come to hold a position on the language used for practicum teachers: the label "intern" actively undermines the classroom authority needed to do the work we are required to do.</p>
+        <span class="read-more" onclick="toggleExpand('expand-24')">Read more ↓</span>
+        <div class="expand-panel" id="expand-24">
+          <p>Practicum teachers are held to the same safeguarding standards, the same professional conduct expectations, and the same relational demands as their contracted colleagues — without remuneration and often without the institutional recognition that would help children and families place us correctly in their understanding of the school community.</p>
+          <p>The title "teacher" is not a promotion; it is an acknowledgement of the role being performed from the first day of placement. I believe this is a systemic advocacy issue within ECE professional formation, and one I intend to carry forward into my practice as a fully qualified educator.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VSKs -->
+<section id="vsks">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Component 2 · Reflection & Self-Identity</div>
+      <h2 class="section-title">Values, Skills &<br><em>Knowledge (VSKs)</em></h2>
+    </div>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--mid);line-height:1.8;max-width:620px;margin-bottom:1rem">
+      The SUSS VSK framework asks educators not just to perform competence, but to understand and articulate its roots. Below are the four VSKs I have evidenced most deeply across my practicums.
+    </p>
+    <div class="vsk-accordion">
+      <div class="vsk-item" onclick="toggleVSK(this)">
+        <div class="vsk-header">
+          <div class="vsk-left">
+            <div class="vsk-icon">🤝</div>
+            <div>
+              <div class="vsk-name">Empathy</div>
+              <div class="vsk-tagline">Seeing the child, and the family behind the child</div>
+            </div>
+          </div>
+          <div class="vsk-toggle">+</div>
+        </div>
+        <div class="vsk-body">
+          <p>My understanding of empathy in ECE deepened significantly during my inaugural Healthy Start practicum (Sep–Oct 2023). I observed my Cooperating Teacher (CT) closely — not just her instructional choices, but her way of receiving children: the pause before responding, the deliberate lowering of her physical position, the way she mirrored affect before redirecting behaviour. This was not instinct but craft, and I began consciously apprenticing myself to it.</p>
+          <p>The Principal's briefing on family demographics revealed something I had not anticipated: the significant proportion of children at Healthy Start coming from families involved with social services, experiencing housing instability, or navigating recent migration. This briefing reframed every running record I subsequently wrote. When I observed A.'s engagement with <em>Brown Bear, Brown Bear</em> on 20 September and her manipulation of letter manipulatives on 25 September, I was not simply documenting literacy development — I was attending to a child whose home circumstances made consistent, warm educational contact all the more consequential.</p>
+          <p>During my PBTP practicum (Sep–Nov 2024), empathy took on new complexity. I worked with KG2 children who were, by any developmental measure, capable — and I had to hold that capability in tension with individual need. When a child was deeply engaged in a personal investigation and I had to redirect the group toward a shared task, I learned to say: <em>"I saw you. I hold your interest. We will return to it."</em> That three-part acknowledgement became a hinge between individual empathy and collective care.</p>
+          <div class="evidence-tags">
+            <span class="evidence-tag">Running Records (Sep 2023)</span>
+            <span class="evidence-tag">A.'s Case Study</span>
+            <span class="evidence-tag">PBTP KG2 Group Dynamics</span>
+            <span class="evidence-tag">ECE105</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="vsk-item" onclick="toggleVSK(this)">
+        <div class="vsk-header">
+          <div class="vsk-left">
+            <div class="vsk-icon">🔍</div>
+            <div>
+              <div class="vsk-name">Reflectiveness</div>
+              <div class="vsk-tagline">Schön's practitioner who thinks in and on action</div>
+            </div>
+          </div>
+          <div class="vsk-toggle">+</div>
+        </div>
+        <div class="vsk-body">
+          <p>Reflectiveness, as Schön formulated it, involves two distinct modes: reflection-in-action (thinking as you act) and reflection-on-action (thinking after you act). I encountered both in my practicums, and the tension between them has become one of my most productive sites of professional growth.</p>
+          <p>My MindMap lesson on 29 September 2023 at Healthy Start was, by my own assessment, too teacher-directed. The feedback I received was specific and honest. Rather than defending my choices, I used that feedback as a design constraint for my subsequent lessons — a practice I documented meticulously. In PBTP (Sep–Nov 2024), this took a more real-time form: during an outdoor <em>Catch the Tail</em> activity, the children's energy and spatial awareness exceeded my spatial planning, and I had to improvise the boundaries in the moment. That improvisation — and my subsequent analysis of it — was Schön in live action.</p>
+          <p>Most significantly, my LEP 1→LEP 2 nine-day iteration cycle (Feb–Mar 2024) stands as my clearest evidence of reflectiveness as a practice rather than a posture. On 13 September 2024, my rain trees lesson at PBTP generated CT feedback that fundamentally altered my approach to sequencing. The storybook lesson I delivered on 7–18 October was a direct outcome of that reflection — deferred activity sequencing as a DAP insight embedded in planning.</p>
+          <div class="evidence-tags">
+            <span class="evidence-tag">MindMap Lesson (29 Sep 2023)</span>
+            <span class="evidence-tag">LEP 1→LEP 2 Iteration</span>
+            <span class="evidence-tag">Rain Trees Lesson (13 Sep 2024)</span>
+            <span class="evidence-tag">Schön (1983)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="vsk-item" onclick="toggleVSK(this)">
+        <div class="vsk-header">
+          <div class="vsk-left">
+            <div class="vsk-icon">🌐</div>
+            <div>
+              <div class="vsk-name">Collaboration</div>
+              <div class="vsk-tagline">Learning to work with, not alongside</div>
+            </div>
+          </div>
+          <div class="vsk-toggle">+</div>
+        </div>
+        <div class="vsk-body">
+          <p>The S.E.A. Aquarium field trip on 28 September 2023 was my most instructive lesson in the complexity of collaboration. Three stakeholders were present: corporate volunteers who arrived without preparation for the specific developmental needs of N2 children; teachers who held the relational knowledge but not the institutional authority over the venue; and the children themselves, whose natural dispersal patterns created supervision challenges no one had fully anticipated.</p>
+          <p>What I observed — and what I now understand theoretically — is that collaboration in ECE is not simply working in the same space. It requires shared mental models, pre-negotiated roles, and a willingness to receive and give feedback in real time. The Principal-teacher dynamic I observed at Healthy Start offered a contrasting model: explicit hierarchical clarity that paradoxically enabled collaborative trust, because everyone knew where the decisions would come from.</p>
+          <div class="evidence-tags">
+            <span class="evidence-tag">S.E.A. Aquarium Field Trip (28 Sep 2023)</span>
+            <span class="evidence-tag">Principal Briefing</span>
+            <span class="evidence-tag">Volunteer Coordination</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="vsk-item" onclick="toggleVSK(this)">
+        <div class="vsk-header">
+          <div class="vsk-left">
+            <div class="vsk-icon">📚</div>
+            <div>
+              <div class="vsk-name">Learning to Learn</div>
+              <div class="vsk-tagline">The practitioner who never stops being a student</div>
+            </div>
+          </div>
+          <div class="vsk-toggle">+</div>
+        </div>
+        <div class="vsk-body">
+          <p>The LEP 1→LEP 2 nine-day iteration cycle is my centrepiece evidence for Learning to Learn, because it encodes the specific mechanism by which I revise my practice in response to new information. It is not simply that I received feedback and acted on it — it is that I have developed a systematic approach to incorporating feedback that treats every lesson as provisional until proven otherwise.</p>
+          <p>Beyond the practicum, this disposition is evidenced by the range of certifications I have pursued independently: Digital Marketing, WordPress development, Business Etiquette, Think Note Write™ facilitation, and Sustainable Diet certification. These are not decorative entries on a CV. They represent a pattern of intellectual restlessness — an insistence on remaining a learner across every domain I enter.</p>
+          <div class="evidence-tags">
+            <span class="evidence-tag">LEP Iteration Cycle</span>
+            <span class="evidence-tag">5 Professional Certifications</span>
+            <span class="evidence-tag">Cross-domain Study</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEP EXPLORER -->
+<section id="lep">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Component 3 · Showcase</div>
+      <h2 class="section-title">Learning Experience<br><em>Plan Explorer</em></h2>
+    </div>
+    <p class="lep-intro">Seven LEPs across three practicum placements, spanning N2 to KG2. Click through the tabs to explore each cycle — the design thinking, the NEL alignment, and the key insight each experience generated.</p>
+    <div class="lep-tabs">
+      <button class="lep-tab active" onclick="switchLEP('lep-y1')">Year 1 · Healthy Start</button>
+      <button class="lep-tab" onclick="switchLEP('lep-y2s1')">Year 2 Sem 1 · PBTP</button>
+      <button class="lep-tab" onclick="switchLEP('lep-y2s2')">Year 2 Sem 2 · PBTP</button>
+    </div>
+
+    <div id="lep-y1" class="lep-content active">
+      <div class="lep-context">
+        <p><strong>Placement:</strong> Healthy Start &nbsp;|&nbsp; <strong>Supervisor:</strong> Dr Aletheia &nbsp;|&nbsp; <strong>Semester:</strong> Jan Sem 2024 &nbsp;|&nbsp; <strong>Class:</strong> Nursery 2 (N2)</p>
+      </div>
+      <div class="lep-grid">
+        <div class="lep-card">
+          <div class="lep-card-header">
+            <div class="lep-num">LEP 1</div>
+            <div class="lep-meta"><div class="lep-date">26 Feb 2024</div><div class="lep-age">N2 · Ages 3–4</div></div>
+          </div>
+          <div class="lep-title">Music & Movement: Beat & Rhythm</div>
+          <div class="lep-nel">NEL: Aesthetics & Creative Expression</div>
+          <p class="lep-desc">Children explored beat and rhythm through structured movement activities, percussion instruments, and call-and-response games. The session emphasised body awareness and spatial vocabulary alongside musical concepts.</p>
+          <div class="lep-insight">CT feedback identified that transitions between activities remained teacher-directed. This became the central design constraint for LEP 2 — how to build in child-initiated transition moments without losing momentum.</div>
+        </div>
+        <div class="lep-card">
+          <div class="lep-card-header">
+            <div class="lep-num">LEP 2</div>
+            <div class="lep-meta"><div class="lep-date">7 Mar 2024</div><div class="lep-age">N2 · Ages 3–4</div></div>
+          </div>
+          <div class="lep-title">Letter O: Playdough & From Head to Toe</div>
+          <div class="lep-nel">NEL: Language & Literacy</div>
+          <p class="lep-desc">Using Eric Carle's <em>From Head to Toe</em> as provocation, children explored the letter O through multisensory playdough manipulation. Child choice was embedded at every transition point — selecting their playdough colour, choosing their animal, deciding their workspace.</p>
+          <div class="lep-insight">Nine days separated LEP 1 and LEP 2 — a compressed feedback-iteration cycle. The result was a lesson in which conformity gave way to pathways: each child's activity trace was visibly unique. This reframed my understanding of what "alignment with DAP" actually means in practice.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="lep-y2s1" class="lep-content">
+      <div class="lep-context">
+        <p><strong>Placement:</strong> Preschool By-The-Park (PBTP) &nbsp;|&nbsp; <strong>Supervisor:</strong> Karuna Marthenis &nbsp;|&nbsp; <strong>Semester:</strong> Jul Sem 2024 &nbsp;|&nbsp; <strong>Class:</strong> KG2</p>
+      </div>
+      <div class="lep-grid">
+        <div class="lep-card">
+          <div class="lep-card-header">
+            <div class="lep-num">LEP 3</div>
+            <div class="lep-meta"><div class="lep-date">13 Sep 2024</div><div class="lep-age">KG2 · Ages 5–6</div></div>
+          </div>
+          <div class="lep-title">Rain Trees & Newspaper: Emergent Curriculum</div>
+          <div class="lep-nel">NEL: Discovery of the World</div>
+          <p class="lep-desc">Prompted by children noticing construction workers felling the rain trees near the school, this lesson used newspaper articles and outdoor observation to explore environmental stewardship. Mother Tongue code-switching was integrated to include all learners in the scientific vocabulary.</p>
+          <div class="lep-insight">CT feedback on this lesson generated the deferred sequencing insight: sometimes the most developmentally appropriate next step is to wait — to let the children's wondering deepen before introducing structured content. This became LEP 4.</div>
+        </div>
+        <div class="lep-card">
+          <div class="lep-card-header">
+            <div class="lep-num">LEP 4</div>
+            <div class="lep-meta"><div class="lep-date">Oct 2024</div><div class="lep-age">KG2 · Ages 5–6</div></div>
+          </div>
+          <div class="lep-title">Conserving Trees: Storybook as Advocacy</div>
+          <div class="lep-nel">NEL: Discovery of the World · Language & Literacy</div>
+          <p class="lep-desc">Following the rain trees provocation, children co-created an advocacy storybook about tree conservation. Small groups drafted pages, illustrated their ideas, and shared with the class in an author's chair format — integrating literacy, environmental knowledge, and civic voice.</p>
+          <div class="lep-insight">This lesson crystallised Malaguzzi's "hundred languages" for me. Children who struggled with written expression found their voice through illustration; children who struggled with drawing dictated text with precision. The storybook format dissolved those hierarchies.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="lep-y2s2" class="lep-content">
+      <div class="lep-context">
+        <p><strong>Placement:</strong> Preschool By-The-Park (PBTP) &nbsp;|&nbsp; <strong>Supervisor:</strong> Dr Karuna &nbsp;|&nbsp; <strong>Semester:</strong> Jan Sem 2025 &nbsp;|&nbsp; <strong>Class:</strong> KG1 + KG2</p>
+      </div>
+      <div class="lep-grid">
+        <div class="lep-card">
+          <div class="lep-card-header">
+            <div class="lep-num">LEP 5</div>
+            <div class="lep-meta"><div class="lep-date">12 Feb 2025</div><div class="lep-age">KG1+KG2</div></div>
+          </div>
+          <div class="lep-title">Befriending Seniors: Intergenerational Connections</div>
+          <div class="lep-nel">NEL: Social & Emotional Development</div>
+          <p class="lep-desc">Children prepared for a visit to a senior care facility through role play, discussion of differences between young and old, and creation of personalised cards. The lesson built empathic imagination before the real encounter — helping children anticipate and manage their responses to unfamiliar social contexts.</p>
+          <div class="lep-insight">The preparation–experience–reflection cycle (LEP 5→visit→LEP 6) became a model for how sequenced LEPs can scaffold not just content but emotional readiness. This is curriculum as emotional architecture.</div>
+        </div>
+        <div class="lep-card">
+          <div class="lep-card-header">
+            <div class="lep-num">LEP 6</div>
+            <div class="lep-meta"><div class="lep-date">13 Feb 2025</div><div class="lep-age">KG1+KG2</div></div>
+          </div>
+          <div class="lep-title">Giving Love: Treasures for Life</div>
+          <div class="lep-nel">NEL: Social & Emotional Development</div>
+          <p class="lep-desc">Following the senior visit, children unpacked what "treasure" means — material and immaterial. Through storytelling and art-making, they represented their personal "treasures for life," culminating in a display that parents could read during pick-up.</p>
+          <div class="lep-insight">The parent-facing display transformed what could have been a self-contained classroom activity into a community act — evidence that documentation, when made visible, extends the learning community beyond the classroom walls.</div>
+        </div>
+        <div class="lep-card" style="grid-column: 1 / -1; max-width: 540px;">
+          <div class="lep-card-header">
+            <div class="lep-num">LEP 7</div>
+            <div class="lep-meta"><div class="lep-date">20 Mar 2025</div><div class="lep-age">KG1+KG2</div></div>
+          </div>
+          <div class="lep-title">Rainbow Fish: Navigating Friendship</div>
+          <div class="lep-nel">NEL: Social & Emotional Development · Language & Literacy</div>
+          <p class="lep-desc">Using Marcus Pfister's <em>The Rainbow Fish</em> as provocation, this lesson explored what makes a good friend through dramatic play, small-group discussion, and a "friendship scale" reflective tool. Children identified qualities they value in friends and discussed what it means to share something precious.</p>
+          <div class="lep-insight">The friendship scale — a simple visual tool I designed — became the most referenced artefact of the semester. Children returned to it independently, pointing to it in moments of peer conflict. A well-placed scaffold, I learned, can outlast the lesson that introduced it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHING TIMELINE -->
+<section id="teaching">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Component 3 · Teaching Experience</div>
+      <h2 class="section-title">Seven Placements,<br><em>One Unfolding Practice</em></h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Aug – Nov 2025</div>
+        <div class="timeline-title">Preschool By-The-Park</div>
+        <div class="timeline-org">Year 3 · Current Placement</div>
+        <p class="timeline-body">Most recent practicum placement. Details to be updated as the semester progresses.</p>
+        <div class="timeline-tags"><span class="t-tag">Ongoing</span><span class="t-tag">Year 3</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Feb – Apr 2025</div>
+        <div class="timeline-title">Preschool By-The-Park</div>
+        <div class="timeline-org">Year 2 Jan Sem · Supervisor: Dr Karuna · LEPs 5, 6, 7</div>
+        <p class="timeline-body">Taught KG1 and KG2 classes across an integrated intergenerational curriculum unit — <em>Befriending Seniors, Treasures for Life</em>, and <em>Rainbow Fish / Good Friendship</em>. Designed three sequential LEPs that built emotional readiness, community connection, and social skills. Parent-facing documentation integrated into practice.</p>
+        <div class="timeline-tags"><span class="t-tag">KG1 + KG2</span><span class="t-tag">LEP 5/6/7</span><span class="t-tag">Intergenerational</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Sep – Nov 2024</div>
+        <div class="timeline-title">Preschool By-The-Park</div>
+        <div class="timeline-org">Year 2 Jul Sem · Supervisor: Karuna Marthenis · LEPs 3, 4</div>
+        <p class="timeline-body">Developed an emergent curriculum unit, <em>Make Believe / Conserving Rain Trees</em>, arising from children's observation of environmental change near the school. Applied Malaguzzi's concept of outdoor environment as "third teacher." Integrated Mother Tongue code-switching to ensure inclusive participation in scientific discourse.</p>
+        <div class="timeline-tags"><span class="t-tag">KG2</span><span class="t-tag">LEP 3/4</span><span class="t-tag">Emergent Curriculum</span><span class="t-tag">Environmental Ed</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Nov – Dec 2025</div>
+        <div class="timeline-title">Healthy Start</div>
+        <div class="timeline-org">Year 3 · Placement</div>
+        <p class="timeline-body">Details to be updated as placement documentation is completed.</p>
+        <div class="timeline-tags"><span class="t-tag">Ongoing</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Jun – Aug 2025</div>
+        <div class="timeline-title">Healthy Start</div>
+        <div class="timeline-org">Volunteer Placement</div>
+        <p class="timeline-body">Voluntary return to Healthy Start as an additional placement during the inter-semester break, deepening ongoing practitioner relationships and curriculum continuity.</p>
+        <div class="timeline-tags"><span class="t-tag">Volunteer</span><span class="t-tag">Continuity</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Feb – Mar 2024</div>
+        <div class="timeline-title">Healthy Start</div>
+        <div class="timeline-org">Year 1 Jan Sem · Supervisor: Dr Aletheia · LEPs 1, 2</div>
+        <p class="timeline-body">Designed and taught two LEPs for N2 (ages 3–4): a Music & Movement lesson on beat and rhythm, iterated nine days later into a Letter O / playdough activity using <em>From Head to Toe</em>. The nine-day feedback loop between LEP 1 and LEP 2 became my most formative experience of theory–practice integration.</p>
+        <div class="timeline-tags"><span class="t-tag">N2</span><span class="t-tag">LEP 1/2</span><span class="t-tag">9-day Iteration</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Sep – Oct 2023</div>
+        <div class="timeline-title">Healthy Start</div>
+        <div class="timeline-org">Year 1 Jul Sem · Inaugural Practicum</div>
+        <p class="timeline-body">First SUSS practicum placement. Delivered the <em>George Flies South</em> storytelling lesson (5 Oct 2023) as a full HighScope active learning demonstration. Joined the S.E.A. Aquarium field trip (28 Sep 2023). Conducted running records for A. (Brown Bear, 20 Sep; letter manipulatives, 25 Sep). Attended Principal's briefing on family demographics and social service involvement.</p>
+        <div class="timeline-tags"><span class="t-tag">N2</span><span class="t-tag">George Flies South</span><span class="t-tag">Field Trip</span><span class="t-tag">Running Records</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Showcase · Certifications</div>
+      <h2 class="section-title">Selected<br><em>Professional Development</em></h2>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon">📊</div>
+        <div class="cert-name">Digital Marketing</div>
+        <div class="cert-org">Professional Certification</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🌐</div>
+        <div class="cert-name">WordPress Development</div>
+        <div class="cert-org">Web Publishing</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🤝</div>
+        <div class="cert-name">Business Etiquette</div>
+        <div class="cert-org">Professional Skills</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">✍️</div>
+        <div class="cert-name">Think Note Write™</div>
+        <div class="cert-org">Facilitation Methodology</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🥗</div>
+        <div class="cert-name">Sustainable Diet</div>
+        <div class="cert-org">Wellness & Nutrition</div>
+      </div>
+      <div class="cert-card" style="background: var(--sage-pale); border-color: var(--sage);">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-name">ECDA Training Award</div>
+        <div class="cert-org">Early Childhood Development Agency</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECE QUIZ (Interactive Tool) -->
+<section id="quiz">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Interactive Tool</div>
+      <h2 class="section-title">Test Your<br><em>ECE Knowledge</em></h2>
+    </div>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--mid);margin-bottom:3rem;line-height:1.7">
+      Five questions on the theories, frameworks, and moments that shaped this portfolio. How well do you know early childhood education?
+    </p>
+    <div class="quiz-container">
+      <div class="quiz-card">
+        <div class="quiz-progress" id="quizProgress">Question 1 of 5</div>
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <div id="quizNext" style="display:none">
+          <button class="btn-primary" onclick="nextQuestion()">Next Question →</button>
+        </div>
+        <div id="quizResult" style="display:none;text-align:center">
+          <div class="quiz-score" id="quizScoreText"></div>
+          <div class="quiz-score-label" id="quizScoreLabel"></div>
+          <br><br>
+          <button class="btn-outline" onclick="restartQuiz()">Try Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-eyebrow">Get In Touch</div>
+    <h2 class="section-title">Let's Connect</h2>
+    <p class="contact-sub">Open to conversations about early childhood education, practicum pedagogy, and collaborative practice.</p>
+    <div class="contact-links">
+      <a href="mailto:edenlokyingkiat@gmail.com" class="contact-link">✉ edenlokyingkiat@gmail.com</a>
+      <a href="https://edenlokyingkiat.weebly.com" target="_blank" class="contact-link">🌐 edenlokyingkiat.weebly.com</a>
+    </div>
+    <div class="footer-bar">
+      © 2026 Eden Lok Ying Kiat · SUSS Bachelor of Early Childhood Education · Q2380449
+    </div>
+  </div>
+</section>
+
+<script>
+// NAV
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+function closeNav() {
+  document.getElementById('navLinks').classList.remove('open');
+}
+
+// SYNTHESIS EXPAND
+function toggleExpand(id) {
+  const panel = document.getElementById(id);
+  const isOpen = panel.classList.contains('open');
+  document.querySelectorAll('.expand-panel').forEach(p => p.classList.remove('open'));
+  if (!isOpen) panel.classList.add('open');
+  const btn = panel.previousElementSibling;
+  document.querySelectorAll('.read-more').forEach(b => b.textContent = b.textContent.replace('↑','↓'));
+  if (!isOpen) btn.textContent = btn.textContent.replace('↓','↑');
+}
+
+// VSK ACCORDION
+function toggleVSK(item) {
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.vsk-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// LEP TABS
+function switchLEP(id) {
+  document.querySelectorAll('.lep-content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.lep-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// QUIZ
+const questions = [
+  {
+    q: "In the HighScope approach, what are the three phases of the daily routine that form the core of active learning?",
+    options: ["Observe, Reflect, Record", "Plan, Do, Review", "Explore, Create, Share", "Inquire, Discover, Document"],
+    answer: 1,
+    feedback: "Plan-Do-Review is the cornerstone of the HighScope curriculum. Children plan what they will do, carry out their plan during work time, and then recall and reflect on their experiences — developing self-regulation, language, and metacognitive skills."
+  },
+  {
+    q: "Loris Malaguzzi described the environment as a 'third teacher.' What are the other two teachers he had in mind?",
+    options: ["Parents and peers", "The classroom teacher and the teaching assistant", "The teacher and the family", "The curriculum and the child"],
+    answer: 2,
+    feedback: "In the Reggio Emilia approach, the three teachers are: the family, the classroom teacher, and the environment. The physical and social environment is considered a co-educator — not merely a backdrop but an active participant in children's learning."
+  },
+  {
+    q: "Donald Schön identified two modes of professional reflection. Which pair correctly names them?",
+    options: ["Reflection-before-action and reflection-after-action", "Formative reflection and summative reflection", "Reflection-in-action and reflection-on-action", "Micro-reflection and macro-reflection"],
+    answer: 2,
+    feedback: "Schön's (1983) The Reflective Practitioner distinguished between reflection-in-action (thinking while doing, adjusting in the moment) and reflection-on-action (retrospective analysis after the event). Both are essential to professional growth in teaching."
+  },
+  {
+    q: "DAP stands for Developmentally Appropriate Practice. According to NAEYC, DAP requires knowledge of what three things?",
+    options: ["Child development, curriculum theory, and assessment", "The individual child, the age group, and the cultural context", "Learning styles, intelligences, and domains of development", "Family background, language ability, and cognitive stage"],
+    answer: 1,
+    feedback: "NAEYC's DAP framework requires that educators know: (1) what is age-appropriate for the developmental stage, (2) what is individually appropriate for the specific child, and (3) what is culturally and socially appropriate given the child's family and community context."
+  },
+  {
+    q: "The six NEL learning areas in Singapore's Nurturing Early Learners (NEL) framework include all EXCEPT which of the following?",
+    options: ["Aesthetics & Creative Expression", "Motor Skills Development", "STEM & Scientific Thinking", "Discovery of the World"],
+    answer: 2,
+    feedback: "The six NEL learning areas are: Aesthetics & Creative Expression, Discovery of the World, Language & Literacy, Motor Skills Development, Numeracy, and Social & Emotional Development. 'STEM & Scientific Thinking' is not one of them — scientific exploration falls under Discovery of the World."
+  }
+];
+
+let current = 0, score = 0, answered = false;
+
+function renderQuestion() {
+  const q = questions[current];
+  document.getElementById('quizProgress').textContent = `Question ${current+1} of ${questions.length}`;
+  document.getElementById('quizQuestion').textContent = q.q;
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('quizNext').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'none';
+  answered = false;
+  const opts = document.getElementById('quizOptions');
+  opts.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = opt;
+    btn.onclick = () => selectAnswer(i);
+    opts.appendChild(btn);
+  });
+}
+
+function selectAnswer(i) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const btns = document.querySelectorAll('.quiz-option');
+  btns[i].classList.add(i === q.answer ? 'correct' : 'wrong');
+  if (i !== q.answer) btns[q.answer].classList.add('correct');
+  if (i === q.answer) score++;
+  const fb = document.getElementById('quizFeedback');
+  fb.textContent = q.feedback;
+  fb.classList.add('show');
+  if (current < questions.length - 1) {
+    document.getElementById('quizNext').style.display = 'block';
+  } else {
+    setTimeout(showResult, 800);
+  }
+}
+
+function nextQuestion() {
+  current++;
+  renderQuestion();
+}
+
+function showResult() {
+  document.getElementById('quizOptions').innerHTML = '';
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizNext').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'block';
+  document.getElementById('quizScoreText').textContent = `${score} / ${questions.length}`;
+  const labels = ['Keep exploring!', 'Good foundation!', 'Solid knowledge!', 'Impressive!', 'Outstanding!'];
+  document.getElementById('quizScoreLabel').textContent = labels[score] || 'Well done!';
+}
+
+function restartQuiz() {
+  current = 0; score = 0;
+  document.getElementById('quizResult').style.display = 'none';
+  renderQuestion();
+}
+
+renderQuestion();
+
+// Scroll animation
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.synth-card, .lep-card, .cert-card, .timeline-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+document.addEventListener('DOMContentLoaded', () => {});
+const visObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'none';
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.synth-card, .lep-card, .cert-card, .timeline-item').forEach(el => visObserver.observe(el));
+</script>
+</body>
+</html>
