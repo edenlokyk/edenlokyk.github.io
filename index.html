@@ -58,7 +58,7 @@
   .hamburger span { width: 22px; height: 1.5px; background: var(--charcoal); transition: 0.3s; }
 
   /* ── HERO ── */
-  #hero {
+  #hero { padding-bottom: 0;
     min-height: 100vh;
     display: grid; grid-template-columns: 1fr 1fr;
     padding-top: 64px;
@@ -345,7 +345,7 @@
 
   /* ── RESPONSIVE ── */
   @media (max-width: 900px) {
-    #hero { grid-template-columns: 1fr; }
+    #hero { padding-bottom: 0; grid-template-columns: 1fr; }
     .hero-right { display: none; }
     .hero-left { padding: 5rem 2rem 4rem; }
     .about-grid { grid-template-columns: 1fr; gap: 3rem; }
@@ -355,6 +355,14 @@
     .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 64px; left: 0; right: 0; background: var(--warm-white); padding: 2rem; border-bottom: 1px solid rgba(107,124,94,0.15); gap: 1.5rem; z-index: 99; }
     .hamburger { display: flex; }
   }
+
+  .hero-photo { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid white; box-shadow: 0 6px 28px rgba(0,0,0,0.12); }
+  .hero-visual { gap: 1rem; padding: 3rem 4rem; }
+  .figure { margin: 2rem 0 1rem; max-width: 640px; }
+  .figure img { width: 100%; height: auto; display: block; border: 1px solid rgba(107,124,94,0.2); box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+  .figure figcaption { font-size: 0.78rem; color: var(--light); margin-top: 0.6rem; line-height: 1.6; letter-spacing: 0.02em; }
+  .lep-note { background: rgba(255,255,255,0.04); border: 1px dashed rgba(255,255,255,0.18); padding: 1.25rem 1.5rem; margin-top: 1.5rem; font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.7; grid-column: 1 / -1; }
+  .lep-note strong { color: var(--sage-light); font-weight: 500; }
 </style>
 </head>
 <body>
@@ -391,6 +399,7 @@
   </div>
   <div class="hero-right">
     <div class="hero-visual">
+      <img class="hero-photo" src="assets/eden-profile.jpg" alt="Portrait of Eden Lok Ying Kiat">
       <div class="hero-stat-card">
         <div class="stat-label">Programme</div>
         <div class="stat-value">Bachelor of Early Childhood Education</div>
@@ -424,8 +433,8 @@
     </div>
     <div class="about-grid">
       <div class="about-text">
-        <p>I began my journey with young children long before I understood the theories that would later give language to what I was already doing. As a Boys' Brigade Senior Volunteer at thirteen, I discovered that leading others — really leading them — required attending to who they were becoming, not just what they were doing.</p>
-        <p>My formal pathway into early childhood education started with my Diploma in Child Psychology and Early Education at Ngee Ann Polytechnic / NIEC (2017–2020). By the time I enrolled in the SUSS Bachelor of Early Childhood Education programme in July 2023, I arrived not as a blank slate, but as a practitioner with classroom hours already behind me, hungry to understand the theoretical architecture beneath my instincts.</p>
+        <p>I began my formal journey into early childhood education with a Diploma in Child Psychology and Early Education at Ngee Ann Polytechnic / NIEC (2017–2020). What I found there was a question I have kept asking since: what does it mean to truly teach a young child, rather than merely to instruct one?</p>
+        <p>I enrolled in the SUSS Bachelor of Early Childhood Education programme in July 2023, hungry to understand the theoretical architecture beneath my instincts. Since then I have completed seven practicum stints across two centres, Healthy Start and Preschool By-The-Park, teaching children from Nursery 2 to Kindergarten 2.</p>
         <p>At SUSS, the synthesis has been transformative. Every lecture on constructivism, every reading of Vygotsky or Malaguzzi, echoed something I had half-known from standing beside children at work. Now I find I can name what I see, and naming it allows me to do it better.</p>
         <p>My practice is animated by a central conviction: that children are not vessels to fill, but fires to light — and that the educator's role is to tend those fires with knowledge, empathy, and creative fidelity.</p>
       </div>
@@ -452,7 +461,6 @@
             <span class="award-badge">ECDA Training Award</span>
             <span class="award-badge">Choo Siu Heng Scholarship</span>
             <span class="award-badge">Director's List, SUSS</span>
-            <span class="award-badge">Lim Siong Guan Challenge Trophy (BB 33J)</span>
           </div>
         </div>
         <div class="info-row">
@@ -485,29 +493,19 @@
       <div class="synth-card">
         <div class="synth-num">2.2</div>
         <div class="synth-title">The LEP as a Site of Theory Integration</div>
-        <p class="synth-body">The Learning Experience Plan is not merely an administrative document — it is a site where theoretical knowledge is made practical. My LEP 1→LEP 2 iteration cycle over nine days at Healthy Start (Feb–Mar 2024) was the clearest evidence of this synthesis in action.</p>
+        <p class="synth-body">The Learning Experience Plan is not merely an administrative document — it is a site where theoretical knowledge is made practical. My LEP 1→LEP 2 iteration cycle at Healthy Start (Feb–Mar 2024) was the clearest evidence of this synthesis in action.</p>
         <span class="read-more" onclick="toggleExpand('expand-22')">Read more ↓</span>
         <div class="expand-panel" id="expand-22">
-          <p>LEP 1 introduced Music & Movement focused on beat and rhythm for N2 children (26 Feb 2024). The activity met its objectives, but CT feedback pointed to a missed opportunity: the transition between activities was teacher-directed where it could have been child-initiated. In LEP 2 (7 Mar 2024), I designed the Letter O recognition and playdough activity using <em>From Head to Toe</em> as a vehicle — building in child choice and open-ended manipulation.</p>
-          <p>What I discovered in this nine-day cycle was that NEL alignment, DAP, and active learning principles are not a checklist to satisfy. They are a feedback loop — each iteration revealing how the theory reshapes the practice, and how the practice interrogates the theory.</p>
+          <p>LEP 1 (26 Feb 2024) raised children's awareness of beat and of fast and slow rhythms through percussion and body percussion. LEP 2 (7 Mar 2024) turned to letter name knowledge, with children shaping the letter O in playdough. Between them, supervisor feedback and my own reflection changed how I planned for the next group.</p>
+          <p>What I discovered across these two plans is that NEL alignment, DAP, and active learning principles are not a checklist to satisfy. They are a feedback loop: each iteration shows how theory reshapes practice, and how practice questions theory.</p>
         </div>
       </div>
       <div class="synth-card">
         <div class="synth-num">2.3</div>
-        <div class="synth-title">Leadership Development</div>
-        <p class="synth-body">Thirteen years with the Boys' Brigade have been a parallel educational journey. As BB Captain of 33J (2023–present) and Chairperson of Character Quest (Mar–Sep 2024), I have synthesised programme design, mentorship, and values education.</p>
-        <span class="read-more" onclick="toggleExpand('expand-23')">Read more ↓</span>
-        <div class="expand-panel" id="expand-23">
-          <p>The 33J Company's achievement of the <strong>Lim Siong Guan Challenge Trophy</strong> as the Best Juniors Programme Company in Singapore affirmed that intentional, values-driven programme design yields outcomes. This mirrors what I have learned in the classroom: that purposeful pedagogy, grounded in theory, produces transformative learning.</p>
-          <p>My earlier experience as a BB Officer (2021–2023) required training forty Primary 6 boys for the Adventure Quest Competition — where they placed 1st, 3rd, and 8th out of a hundred competing teams. These responsibilities required applied understanding of motivation, group dynamics, and developmental appropriateness long before I encountered those concepts formally at SUSS.</p>
-        </div>
-      </div>
-      <div class="synth-card">
-        <div class="synth-num">2.4</div>
         <div class="synth-title">On Professional Identity</div>
         <p class="synth-body">I have come to hold a position on the language used for practicum teachers: the label "intern" actively undermines the classroom authority needed to do the work we are required to do.</p>
-        <span class="read-more" onclick="toggleExpand('expand-24')">Read more ↓</span>
-        <div class="expand-panel" id="expand-24">
+        <span class="read-more" onclick="toggleExpand('expand-23')">Read more ↓</span>
+        <div class="expand-panel" id="expand-23">
           <p>Practicum teachers are held to the same safeguarding standards, the same professional conduct expectations, and the same relational demands as their contracted colleagues — without remuneration and often without the institutional recognition that would help children and families place us correctly in their understanding of the school community.</p>
           <p>The title "teacher" is not a promotion; it is an acknowledgement of the role being performed from the first day of placement. I believe this is a systemic advocacy issue within ECE professional formation, and one I intend to carry forward into my practice as a fully qualified educator.</p>
         </div>
@@ -564,8 +562,12 @@
         </div>
         <div class="vsk-body">
           <p>Reflectiveness, as Schön formulated it, involves two distinct modes: reflection-in-action (thinking as you act) and reflection-on-action (thinking after you act). I encountered both in my practicums, and the tension between them has become one of my most productive sites of professional growth.</p>
+          <figure class="figure">
+            <img src="assets/mindmap-lesson-29sep2023.jpg" alt="Whiteboard mindmap on the aquarium beside the children's own mindmaps on a table">
+            <figcaption>The mindmap lesson, Friday 29 September 2023: my whiteboard model (top) beside five of the children's own mindmaps (below), following our S.E.A. Aquarium visit.</figcaption>
+          </figure>
           <p>My MindMap lesson on 29 September 2023 at Healthy Start was, by my own assessment, too teacher-directed. The feedback I received was specific and honest. Rather than defending my choices, I used that feedback as a design constraint for my subsequent lessons — a practice I documented meticulously. In PBTP (Sep–Nov 2024), this took a more real-time form: during an outdoor <em>Catch the Tail</em> activity, the children's energy and spatial awareness exceeded my spatial planning, and I had to improvise the boundaries in the moment. That improvisation — and my subsequent analysis of it — was Schön in live action.</p>
-          <p>Most significantly, my LEP 1→LEP 2 nine-day iteration cycle (Feb–Mar 2024) stands as my clearest evidence of reflectiveness as a practice rather than a posture. On 13 September 2024, my rain trees lesson at PBTP generated CT feedback that fundamentally altered my approach to sequencing. The storybook lesson I delivered on 7–18 October was a direct outcome of that reflection — deferred activity sequencing as a DAP insight embedded in planning.</p>
+          <p>Most significantly, my LEP 1→LEP 2 short iteration cycle (Feb–Mar 2024) stands as my clearest evidence of reflectiveness as a practice rather than a posture. On 13 September 2024, my rain trees lesson at PBTP generated CT feedback that fundamentally altered my approach to sequencing. The storybook lesson I delivered on 7–18 October was a direct outcome of that reflection — deferred activity sequencing as a DAP insight embedded in planning.</p>
           <div class="evidence-tags">
             <span class="evidence-tag">MindMap Lesson (29 Sep 2023)</span>
             <span class="evidence-tag">LEP 1→LEP 2 Iteration</span>
@@ -609,7 +611,7 @@
           <div class="vsk-toggle">+</div>
         </div>
         <div class="vsk-body">
-          <p>The LEP 1→LEP 2 nine-day iteration cycle is my centrepiece evidence for Learning to Learn, because it encodes the specific mechanism by which I revise my practice in response to new information. It is not simply that I received feedback and acted on it — it is that I have developed a systematic approach to incorporating feedback that treats every lesson as provisional until proven otherwise.</p>
+          <p>The LEP 1→LEP 2 short iteration cycle is my centrepiece evidence for Learning to Learn, because it encodes the specific mechanism by which I revise my practice in response to new information. It is not simply that I received feedback and acted on it — it is that I have developed a systematic approach to incorporating feedback that treats every lesson as provisional until proven otherwise.</p>
           <p>Beyond the practicum, this disposition is evidenced by the range of certifications I have pursued independently: Digital Marketing, WordPress development, Business Etiquette, Think Note Write™ facilitation, and Sustainable Diet certification. These are not decorative entries on a CV. They represent a pattern of intellectual restlessness — an insistence on remaining a learner across every domain I enter.</p>
           <div class="evidence-tags">
             <span class="evidence-tag">LEP Iteration Cycle</span>
@@ -629,7 +631,7 @@
       <div class="section-eyebrow">Component 3 · Showcase</div>
       <h2 class="section-title">Learning Experience<br><em>Plan Explorer</em></h2>
     </div>
-    <p class="lep-intro">Seven LEPs across three practicum placements, spanning N2 to KG2. Click through the tabs to explore each cycle — the design thinking, the NEL alignment, and the key insight each experience generated.</p>
+    <p class="lep-intro">Six formal Learning Experience Plans across three practicum placements, spanning N2 to KG2. Click through the tabs to explore each cycle — the design thinking, the NEL alignment, and the key insight each experience generated.</p>
     <div class="lep-tabs">
       <button class="lep-tab active" onclick="switchLEP('lep-y1')">Year 1 · Healthy Start</button>
       <button class="lep-tab" onclick="switchLEP('lep-y2s1')">Year 2 Sem 1 · PBTP</button>
@@ -646,20 +648,20 @@
             <div class="lep-num">LEP 1</div>
             <div class="lep-meta"><div class="lep-date">26 Feb 2024</div><div class="lep-age">N2 · Ages 3–4</div></div>
           </div>
-          <div class="lep-title">Music & Movement: Beat & Rhythm</div>
-          <div class="lep-nel">NEL: Aesthetics & Creative Expression</div>
-          <p class="lep-desc">Children explored beat and rhythm through structured movement activities, percussion instruments, and call-and-response games. The session emphasised body awareness and spatial vocabulary alongside musical concepts.</p>
-          <div class="lep-insight">CT feedback identified that transitions between activities remained teacher-directed. This became the central design constraint for LEP 2 — how to build in child-initiated transition moments without losing momentum.</div>
+          <div class="lep-title">Music &amp; Movement: Beat &amp; Rhythm</div>
+          <div class="lep-nel">NEL: Aesthetics &amp; Creative Expression</div>
+          <p class="lep-desc">Children raised their awareness of beat and of fast and slow rhythms, experimenting with percussion to keep the beat or match the pace. Body percussion such as clapping, stomping and tapping built body awareness alongside listening appreciation.</p>
+          <div class="lep-insight">This first plan was the baseline. Supervisor feedback and my own self-evaluation fed straight into how I designed LEP 2.</div>
         </div>
         <div class="lep-card">
           <div class="lep-card-header">
             <div class="lep-num">LEP 2</div>
             <div class="lep-meta"><div class="lep-date">7 Mar 2024</div><div class="lep-age">N2 · Ages 3–4</div></div>
           </div>
-          <div class="lep-title">Letter O: Playdough & From Head to Toe</div>
-          <div class="lep-nel">NEL: Language & Literacy</div>
-          <p class="lep-desc">Using Eric Carle's <em>From Head to Toe</em> as provocation, children explored the letter O through multisensory playdough manipulation. Child choice was embedded at every transition point — selecting their playdough colour, choosing their animal, deciding their workspace.</p>
-          <div class="lep-insight">Nine days separated LEP 1 and LEP 2 — a compressed feedback-iteration cycle. The result was a lesson in which conformity gave way to pathways: each child's activity trace was visibly unique. This reframed my understanding of what "alignment with DAP" actually means in practice.</div>
+          <div class="lep-title">Letter O: Playdough</div>
+          <div class="lep-nel">NEL: Language &amp; Literacy</div>
+          <p class="lep-desc">Children built letter name knowledge, understanding that a letter is a symbol with upper and lower case forms, by shaping the letter O in playdough. Tools such as scissors and a roller cutter added fine-motor practice.</p>
+          <div class="lep-insight">I planned so that every child could show understanding in their own medium, symbolic or spoken, rather than reproduce one correct product.</div>
         </div>
       </div>
     </div>
@@ -674,20 +676,20 @@
             <div class="lep-num">LEP 3</div>
             <div class="lep-meta"><div class="lep-date">13 Sep 2024</div><div class="lep-age">KG2 · Ages 5–6</div></div>
           </div>
-          <div class="lep-title">Rain Trees & Newspaper: Emergent Curriculum</div>
+          <div class="lep-title">Rain Trees &amp; Newspaper</div>
           <div class="lep-nel">NEL: Discovery of the World</div>
-          <p class="lep-desc">Prompted by children noticing construction workers felling the rain trees near the school, this lesson used newspaper articles and outdoor observation to explore environmental stewardship. Mother Tongue code-switching was integrated to include all learners in the scientific vocabulary.</p>
-          <div class="lep-insight">CT feedback on this lesson generated the deferred sequencing insight: sometimes the most developmentally appropriate next step is to wait — to let the children's wondering deepen before introducing structured content. This became LEP 4.</div>
+          <p class="lep-desc">Part of the school's 'Make Believe' term project, this lesson used newspaper and the rain trees around the school to explore why trees matter. Mother Tongue code-switching helped include all learners in the discussion.</p>
+          <div class="lep-insight">Cooperating teacher feedback on this lesson changed how I sequence activities, and shaped the plan for LEP 4.</div>
         </div>
         <div class="lep-card">
           <div class="lep-card-header">
             <div class="lep-num">LEP 4</div>
-            <div class="lep-meta"><div class="lep-date">Oct 2024</div><div class="lep-age">KG2 · Ages 5–6</div></div>
+            <div class="lep-meta"><div class="lep-date">7–18 Oct 2024</div><div class="lep-age">KG2 · Ages 5–6</div></div>
           </div>
-          <div class="lep-title">Conserving Trees: Storybook as Advocacy</div>
-          <div class="lep-nel">NEL: Discovery of the World · Language & Literacy</div>
-          <p class="lep-desc">Following the rain trees provocation, children co-created an advocacy storybook about tree conservation. Small groups drafted pages, illustrated their ideas, and shared with the class in an author's chair format — integrating literacy, environmental knowledge, and civic voice.</p>
-          <div class="lep-insight">This lesson crystallised Malaguzzi's "hundred languages" for me. Children who struggled with written expression found their voice through illustration; children who struggled with drawing dictated text with precision. The storybook format dissolved those hierarchies.</div>
+          <div class="lep-title">Conserving Trees: Making a Storybook</div>
+          <div class="lep-nel">NEL: Discovery of the World · Language &amp; Literacy</div>
+          <p class="lep-desc">Continuing the Conserving Trees theme, that trees protect us and we protect trees, children completed a storybook of their ideas. The book I read captured their attention, and every child's idea was heard during discussion.</p>
+          <div class="lep-insight">The challenge was keeping children excited about making the book. When a child disengaged, offering a different medium such as drawing kept them expressing their ideas.</div>
         </div>
       </div>
     </div>
@@ -700,35 +702,27 @@
         <div class="lep-card">
           <div class="lep-card-header">
             <div class="lep-num">LEP 5</div>
-            <div class="lep-meta"><div class="lep-date">12 Feb 2025</div><div class="lep-age">KG1+KG2</div></div>
+            <div class="lep-meta"><div class="lep-date">13 Feb 2025</div><div class="lep-age">KG1+KG2</div></div>
           </div>
-          <div class="lep-title">Befriending Seniors: Intergenerational Connections</div>
-          <div class="lep-nel">NEL: Social & Emotional Development</div>
-          <p class="lep-desc">Children prepared for a visit to a senior care facility through role play, discussion of differences between young and old, and creation of personalised cards. The lesson built empathic imagination before the real encounter — helping children anticipate and manage their responses to unfamiliar social contexts.</p>
-          <div class="lep-insight">The preparation–experience–reflection cycle (LEP 5→visit→LEP 6) became a model for how sequenced LEPs can scaffold not just content but emotional readiness. This is curriculum as emotional architecture.</div>
+          <div class="lep-title">Giving Love: Treasures for Life</div>
+          <div class="lep-nel">NEL: Language &amp; Literacy · Aesthetics &amp; Creative Expression · Social &amp; Emotional</div>
+          <p class="lep-desc">After listening to <em>Treasures for Life: Happy Birthday Dawn!</em>, children shared experiences of showing and receiving love, then worked in groups of four or five to draw one. The plan was built around quality teacher-child interactions.</p>
+          <div class="lep-insight">Questions such as "Can you only love people?" stretched children's idea of love to reading, learning and language, and to showing love through words, thoughts and actions.</div>
         </div>
         <div class="lep-card">
           <div class="lep-card-header">
             <div class="lep-num">LEP 6</div>
-            <div class="lep-meta"><div class="lep-date">13 Feb 2025</div><div class="lep-age">KG1+KG2</div></div>
-          </div>
-          <div class="lep-title">Giving Love: Treasures for Life</div>
-          <div class="lep-nel">NEL: Social & Emotional Development</div>
-          <p class="lep-desc">Following the senior visit, children unpacked what "treasure" means — material and immaterial. Through storytelling and art-making, they represented their personal "treasures for life," culminating in a display that parents could read during pick-up.</p>
-          <div class="lep-insight">The parent-facing display transformed what could have been a self-contained classroom activity into a community act — evidence that documentation, when made visible, extends the learning community beyond the classroom walls.</div>
-        </div>
-        <div class="lep-card" style="grid-column: 1 / -1; max-width: 540px;">
-          <div class="lep-card-header">
-            <div class="lep-num">LEP 7</div>
             <div class="lep-meta"><div class="lep-date">20 Mar 2025</div><div class="lep-age">KG1+KG2</div></div>
           </div>
-          <div class="lep-title">Rainbow Fish: Navigating Friendship</div>
-          <div class="lep-nel">NEL: Social & Emotional Development · Language & Literacy</div>
-          <p class="lep-desc">Using Marcus Pfister's <em>The Rainbow Fish</em> as provocation, this lesson explored what makes a good friend through dramatic play, small-group discussion, and a "friendship scale" reflective tool. Children identified qualities they value in friends and discussed what it means to share something precious.</p>
-          <div class="lep-insight">The friendship scale — a simple visual tool I designed — became the most referenced artefact of the semester. Children returned to it independently, pointing to it in moments of peer conflict. A well-placed scaffold, I learned, can outlast the lesson that introduced it.</div>
+          <div class="lep-title">Rainbow Fish: Being a Good Friend</div>
+          <div class="lep-nel">NEL: Language &amp; Literacy · Aesthetics &amp; Creative Expression</div>
+          <p class="lep-desc">Using <em>The Rainbow Fish</em> by Marcus Pfister, children drew a sea animal to befriend the rainbow fish, and wrote a phrase (K1) or a short sentence (K2) about the kind of friend they wanted to be, exploring sharing, turn-taking and perspective-taking.</p>
+          <div class="lep-insight">My professional goal here was scaffolding through questioning, prompting children to draw on prior experience to picture a friendly sea animal. One task, two levels of writing.</div>
         </div>
+        <div class="lep-note"><strong>Supporting daily plan, 12 Feb 2025: Befriending Seniors.</strong> Through storytelling, play and performance, children learned the language and behaviour for interacting with seniors, ahead of the intergenerational activities that followed.</div>
       </div>
     </div>
+
   </div>
 </section>
 
@@ -744,17 +738,17 @@
         <div class="timeline-dot"></div>
         <div class="timeline-date">Aug – Nov 2025</div>
         <div class="timeline-title">Preschool By-The-Park</div>
-        <div class="timeline-org">Year 3 · Current Placement</div>
-        <p class="timeline-body">Most recent practicum placement. Details to be updated as the semester progresses.</p>
-        <div class="timeline-tags"><span class="t-tag">Ongoing</span><span class="t-tag">Year 3</span></div>
+        <div class="timeline-org">Year 3 · Final-year practicum (ECE490/499)</div>
+        <p class="timeline-body">Final-year practicum placement. Details and learning experience plans from this stint are being added.</p>
+        <div class="timeline-tags"><span class="t-tag">Year 3</span><span class="t-tag">ECE490/499</span></div>
       </div>
       <div class="timeline-item">
         <div class="timeline-dot"></div>
         <div class="timeline-date">Feb – Apr 2025</div>
         <div class="timeline-title">Preschool By-The-Park</div>
-        <div class="timeline-org">Year 2 Jan Sem · Supervisor: Dr Karuna · LEPs 5, 6, 7</div>
-        <p class="timeline-body">Taught KG1 and KG2 classes across an integrated intergenerational curriculum unit — <em>Befriending Seniors, Treasures for Life</em>, and <em>Rainbow Fish / Good Friendship</em>. Designed three sequential LEPs that built emotional readiness, community connection, and social skills. Parent-facing documentation integrated into practice.</p>
-        <div class="timeline-tags"><span class="t-tag">KG1 + KG2</span><span class="t-tag">LEP 5/6/7</span><span class="t-tag">Intergenerational</span></div>
+        <div class="timeline-org">Year 2 Jan Sem · Supervisor: Dr Karuna · LEPs 5, 6</div>
+        <p class="timeline-body">Taught combined KG1 and KG2 groups. Planned and taught <em>Treasures for Life</em> (love, through storytelling and drawing) and <em>The Rainbow Fish</em> (being a good friend, through drawing and writing), supported by a <em>Befriending Seniors</em> daily plan.</p>
+        <div class="timeline-tags"><span class="t-tag">KG1 + KG2</span><span class="t-tag">LEP 5/6</span><span class="t-tag">Social &amp; Emotional</span></div>
       </div>
       <div class="timeline-item">
         <div class="timeline-dot"></div>
@@ -769,8 +763,8 @@
         <div class="timeline-date">Nov – Dec 2025</div>
         <div class="timeline-title">Healthy Start</div>
         <div class="timeline-org">Year 3 · Placement</div>
-        <p class="timeline-body">Details to be updated as placement documentation is completed.</p>
-        <div class="timeline-tags"><span class="t-tag">Ongoing</span></div>
+        <p class="timeline-body">Details are being added as placement documentation is completed.</p>
+        <div class="timeline-tags"><span class="t-tag">Year 3</span></div>
       </div>
       <div class="timeline-item">
         <div class="timeline-dot"></div>
@@ -785,8 +779,8 @@
         <div class="timeline-date">Feb – Mar 2024</div>
         <div class="timeline-title">Healthy Start</div>
         <div class="timeline-org">Year 1 Jan Sem · Supervisor: Dr Aletheia · LEPs 1, 2</div>
-        <p class="timeline-body">Designed and taught two LEPs for N2 (ages 3–4): a Music & Movement lesson on beat and rhythm, iterated nine days later into a Letter O / playdough activity using <em>From Head to Toe</em>. The nine-day feedback loop between LEP 1 and LEP 2 became my most formative experience of theory–practice integration.</p>
-        <div class="timeline-tags"><span class="t-tag">N2</span><span class="t-tag">LEP 1/2</span><span class="t-tag">9-day Iteration</span></div>
+        <p class="timeline-body">Designed and taught two LEPs for N2 (ages 3–4): a Music & Movement lesson on beat and rhythm, iterated soon after into a Letter O / playdough activity using <em>From Head to Toe</em>. The short feedback loop between LEP 1 and LEP 2 became my most formative experience of theory–practice integration.</p>
+        <div class="timeline-tags"><span class="t-tag">N2</span><span class="t-tag">LEP 1/2</span><span class="t-tag">Rapid iteration</span></div>
       </div>
       <div class="timeline-item">
         <div class="timeline-dot"></div>
